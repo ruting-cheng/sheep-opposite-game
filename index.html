@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b83237">
+  <meta name="description" content="羊年新春團康遊戲。主持人照著字卡念，玩家做出相反動作！大字卡、動作小人與鍵盤操作，讓歡樂反著來。">
+  <title>羊咩咩・反著來！｜羊年新春反應挑戰</title>
+  <style>
+    :root{--red:#b83237;--red-dark:#92272f;--ink:#472d2e;--muted:#8a6d65;--paper:#fffdf8;--cream:#fbf4e8;--gold:#efbe5b;--green:#3e695d;--border:#e9d9c7;--ease:cubic-bezier(.2,.8,.2,1)}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    html{background:var(--cream);font-size:16px}
+    body{margin:0;color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;min-width:320px;-webkit-font-smoothing:antialiased}
+    button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    button:disabled{cursor:default;opacity:.38}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:5px}
+    button svg{width:21px;height:21px;flex:none}
+    button{transition:background .18s,transform .18s,box-shadow .18s}
+    button:active:not(:disabled){transform:translateY(2px)}
+    .icon-defs{position:absolute;width:0;height:0;overflow:hidden}
+    .app{height:100vh;height:100dvh;min-height:690px;max-width:1920px;margin:auto;padding:24px clamp(20px,4vw,64px) 16px;display:flex;flex-direction:column;gap:22px;position:relative;isolation:isolate}
+    .app::before{content:"";position:fixed;width:440px;height:440px;border:1px solid #dcbf994d;border-radius:50%;left:-315px;top:100px;box-shadow:0 0 0 22px #f3e6d300,0 0 0 23px #dcbf992b,0 0 0 52px #f3e6d300,0 0 0 53px #dcbf9920;pointer-events:none;z-index:-1}
+    .app::after{content:"";position:fixed;width:280px;height:280px;border:1px solid #dcbf9945;border-radius:50%;right:-175px;bottom:-100px;box-shadow:0 0 0 25px #f3e6d300,0 0 0 26px #dcbf9933;pointer-events:none;z-index:-1}
+    .site-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex:none}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-icon{height:50px;width:50px;background:var(--red);border-radius:17px;display:grid;place-items:center;box-shadow:0 4px 0 #e9d5c2;transform:rotate(-5deg)}
+    .brand-icon svg{width:43px;height:43px;transform:rotate(5deg)}
+    .brand-title{font-weight:850;letter-spacing:.03em;font-size:clamp(20px,1.9vw,28px);line-height:1.35;margin:0}
+    .brand-subtitle{font-size:13px;letter-spacing:.14em;color:var(--muted);margin:3px 0 0}
+    .header-actions{display:flex;align-items:center;gap:10px}
+    .year-badge{font-size:14px;color:#9b6d2c;font-weight:700;border:1px solid #dfc087;background:#f9edce;padding:8px 14px;border-radius:30px;letter-spacing:.06em;margin-right:10px;white-space:nowrap}
+    .icon-button{height:42px;min-width:42px;border:1px solid var(--border);border-radius:50%;background:#fffaf2;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 10px}
+    .icon-button:hover{background:#f2e3cf}
+    .icon-button[aria-pressed="true"]{background:#f9e9d8;color:var(--red);border-color:#d8aa86}
+    .icon-button .small-label{font-size:14px}
+    .music-controls{display:flex;align-items:center;gap:10px;padding:0 13px 0 5px;min-height:42px;border:1px solid #dfc49a;background:#fff8e9;border-radius:30px;white-space:nowrap}
+    .music-controls.is-playing{background:#edf2e7;border-color:#bdcdb6}
+    .music-button{display:flex;align-items:center;gap:7px;min-height:36px;padding:0 7px;border:0;border-radius:25px;background:transparent;color:#91662f;font-size:14px;font-weight:700;white-space:nowrap}
+    .music-button:hover{background:#f3e7cd}
+    .music-controls.is-playing .music-button{color:var(--green)}
+    .music-controls.is-playing .music-button:hover{background:#e1e9d9}
+    .music-button svg{width:18px;height:18px}
+    .music-volume{display:flex;align-items:center;gap:6px;padding-left:9px;border-left:1px solid #e1cfb2}
+    .music-volume input{width:64px;margin:0;height:22px;accent-color:var(--green);cursor:pointer}
+    .music-volume output{font-size:12px;font-variant-numeric:tabular-nums;color:#8c7355;min-width:30px;text-align:right}
+    main{display:flex;flex-direction:column;min-height:0;flex:1;gap:18px}
+    .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex:none}
+    .intro h1{font-size:clamp(23px,2.1vw,31px);font-weight:800;letter-spacing:.025em;line-height:1.4;margin:0 0 4px}
+    .intro p{font-size:15px;line-height:1.6;margin:0;color:var(--muted)}
+    .intro h1 em{font-style:normal;color:var(--red)}
+    .round-block{display:flex;align-items:center;gap:13px;white-space:nowrap;padding-bottom:3px}
+    .round-label{font-size:14px;font-weight:700;background:#f0e5d5;border-radius:9px;padding:7px 11px;color:#82614e}
+    .card-count{font-variant-numeric:tabular-nums;color:#9a7b6e;font-size:15px}
+    .card-count strong{font-size:29px;color:var(--red);font-weight:850;margin-right:4px}
+    .game-board{position:relative;background:var(--paper);border:1.5px solid #ddbfa5;border-radius:29px;flex:1;min-height:390px;box-shadow:0 7px 0 #ecdac3,0 16px 35px #76583707;overflow:hidden;isolation:isolate}
+    .board-inner-border{position:absolute;inset:10px;border:1px solid #efdfc8;border-radius:20px;pointer-events:none;z-index:-1}
+    .board-top{position:absolute;top:24px;left:30px;right:28px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:2}
+    .host-label{display:inline-flex;align-items:center;gap:8px;background:#f9e9e6;color:var(--red);padding:8px 14px;border-radius:8px;font-weight:750;font-size:15px;letter-spacing:.07em}
+    .host-label svg{width:17px;height:17px}
+    .hint-toggle{border:none;display:flex;gap:9px;align-items:center;font-size:14px;background:transparent;color:#846657;padding:8px 2px}
+    .switch{width:34px;height:20px;border-radius:30px;background:#b6ada0;display:inline-flex;align-items:center;padding:3px;transition:background .2s}
+    .switch::after{content:"";width:14px;height:14px;border-radius:50%;background:white;transition:transform .2s;box-shadow:0 1px 2px #0002}
+    .hint-toggle[aria-pressed="true"] .switch{background:var(--green)}
+    .hint-toggle[aria-pressed="true"] .switch::after{transform:translateX(14px)}
+    .command-area{position:absolute;inset:88px 315px 90px 38px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;z-index:1}
+    .command-eyebrow{font-size:14px;letter-spacing:.19em;color:#aa8c76;display:flex;align-items:center;gap:10px}
+    .command-eyebrow::before,.command-eyebrow::after{content:"";width:26px;height:1px;background:#d8bfa0}
+    .command{font-weight:900;letter-spacing:.035em;line-height:1.36;font-size:clamp(64px,9.2vw,156px);margin:0;color:var(--red);white-space:nowrap;position:relative}
+    .command.long{font-size:clamp(50px,6.15vw,108px)}
+    .command mark{position:relative;background:none;color:inherit;display:inline-block;isolation:isolate}
+    .command mark::before{content:"";position:absolute;background:#f6d77f;inset:30% -3% 9%;border-radius:12% 10% 20% 7%;transform:rotate(-6deg);z-index:-1}
+    .command-note{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:15px;letter-spacing:.04em}
+    .command-note .tiny-flower{color:#c78e4d;font-size:18px}
+    .command-area.card-enter{animation:card-in .32s var(--ease)}
+    @keyframes card-in{from{opacity:.35;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .answer-card{position:absolute;right:29px;bottom:28px;width:257px;padding:15px 16px 12px;background:#f0f3eb;border:1px solid #d8e0cf;border-radius:21px;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:2;box-shadow:0 3px 0 #dfe4d5}
+    .answer-label{display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--green)}
+    .answer-label svg{height:17px;width:17px}
+    .answer{font-weight:850;letter-spacing:.025em;font-size:29px;line-height:1.35;margin:8px 0 0;color:#30564c;min-height:40px}
+    .answer.long{font-size:24px}
+    .figure-container{height:190px;width:220px;position:relative;display:flex;align-items:center;justify-content:center}
+    .person{height:190px;width:195px;overflow:visible}
+    .person text{font-family:inherit;font-size:15px;fill:#78907e;font-weight:700}
+    .person .limb{stroke-linecap:round;stroke-linejoin:round;fill:none}
+    .pose-core,.pose-head{transition:transform .3s var(--ease)}
+    .answer-footnote{font-size:12px;color:#718372;letter-spacing:.045em;margin-top:1px;line-height:1.7}
+    .hidden-answer{height:230px;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:13px;color:#718372}
+    .hidden-answer .question-mark{font-family:Georgia,serif;width:91px;height:91px;display:grid;place-items:center;border-radius:50%;background:#e2e8da;color:#718372;font-size:68px;line-height:1;font-weight:700}
+    .hidden-answer strong{font-size:22px;color:#496958}
+    .hidden-answer span{font-size:14px;line-height:1.8}
+    .mascot-wrap{position:absolute;left:27px;bottom:13px;height:138px;width:312px;display:flex;align-items:flex-end;z-index:0;pointer-events:none}
+    .mascot{width:139px;height:129px;flex:none;transform:rotate(-6deg);transform-origin:50% 100%}
+    .mascot svg{width:100%;height:100%}
+    .mascot-message{align-self:center;border:1px solid #eadbc4;border-radius:13px 13px 13px 3px;background:#fffcf4;padding:10px 13px;font-size:13px;line-height:1.7;color:#9b7758;transform:translate(-9px,-10px) rotate(-3deg);white-space:nowrap}
+    .mascot-message strong{font-size:14px;color:#9b6541;font-weight:700}
+    .corner-flower{position:absolute;width:53px;height:53px;right:24px;top:90px;opacity:.5;transform:rotate(15deg);z-index:0}
+    .confetti{position:absolute;pointer-events:none;z-index:0}
+    .confetti-a{left:19%;top:25%;width:8px;height:16px;border-radius:2px;background:#edc666;transform:rotate(-24deg)}
+    .confetti-b{left:58%;top:21%;width:5px;height:11px;background:#c86c62;transform:rotate(29deg)}
+    .confetti-c{left:53%;bottom:18%;width:7px;height:7px;border:1.5px solid #c7af7c;border-radius:50%}
+    .board-dot{position:absolute;width:4px;height:4px;background:#dcc095;border-radius:50%;left:9%;top:46%}
+    .controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-top:9px;flex:none}
+    .deck-info{display:flex;flex-direction:column;gap:7px}
+    .deck-info-label{font-size:13px;color:#9a7a65;letter-spacing:.035em}
+    .deck-progress{display:flex;gap:4px;width:147px}
+    .deck-progress span{height:5px;flex:1;background:#e6d5c0;border-radius:5px;transition:background .2s}
+    .deck-progress span.seen{background:#c1534f}
+    .main-controls{display:flex;align-items:center;gap:13px}
+    .previous{height:54px;border-radius:16px;background:#fffaf1;border:1px solid #dfc6ac;display:flex;align-items:center;gap:7px;padding:0 18px;font-size:15px;font-weight:650}
+    .previous:hover:not(:disabled){background:#f2e2ce}
+    .next{height:58px;min-width:215px;display:flex;align-items:center;justify-content:center;gap:11px;background:var(--red);border:1px solid var(--red-dark);color:#fff9ed;border-radius:17px;font-size:20px;font-weight:800;letter-spacing:.05em;padding:0 25px;box-shadow:0 5px 0 var(--red-dark),0 7px 13px #98272f18}
+    .next:hover{background:#c43e42;box-shadow:0 5px 0 var(--red-dark),0 9px 17px #98272f2b}
+    .next:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--red-dark)}
+    .next svg{width:22px;height:22px}
+    .next .key-hint{display:block;font-size:11px;font-weight:500;letter-spacing:0;border:1px solid #df8d8a;border-radius:4px;padding:2px 5px;margin-left:2px;opacity:.85}
+    .reset{justify-self:end;display:flex;align-items:center;gap:7px;padding:10px 4px;background:none;border:none;font-size:14px;color:#9a7660}
+    .reset:hover{color:var(--red)}
+    .reset svg{width:17px;height:17px}
+    .site-footer{display:flex;align-items:center;justify-content:space-between;color:#a18470;font-size:12px;gap:14px;flex:none;padding-top:2px}
+    .shortcut-list{display:flex;gap:16px;align-items:center}
+    .shortcut-list span{display:flex;gap:5px;align-items:center;white-space:nowrap}
+    kbd{font:11px ui-monospace,monospace;background:#fffaf2;border:1px solid #decdb8;border-bottom-width:2px;border-radius:4px;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;padding:1px 4px;color:#92765f}
+    .footer-motto{letter-spacing:.1em;white-space:nowrap}
+    dialog{border:1px solid #dfbda2;border-radius:25px;max-width:540px;width:calc(100% - 32px);padding:30px;color:var(--ink);background:var(--paper);box-shadow:0 25px 80px #482a2840;max-height:calc(100dvh - 44px);overflow:auto}
+    dialog::backdrop{background:#40232277;backdrop-filter:blur(5px)}
+    .dialog-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
+    .dialog-heading h2{font-size:25px;margin:0;color:var(--red)}
+    .dialog-close{height:35px;min-width:35px}
+    .rules-lead{font-size:17px;line-height:1.8;margin:0 0 20px}
+    .example{display:flex;align-items:center;justify-content:center;gap:23px;border-radius:15px;background:#f8efdf;border:1px solid #eddbc1;padding:19px 12px;margin-bottom:20px}
+    .example div{display:flex;flex-direction:column;gap:6px;text-align:center}
+    .example small{font-size:13px;color:#8a6d65}
+    .example strong{font-size:29px;color:var(--red)}
+    .example .example-answer strong{color:var(--green)}
+    .example .versus{font-size:20px;color:#b69a72}
+    .rules-list{padding-left:22px;line-height:1.85;font-size:15px;margin:15px 0 20px}
+    .rules-list li+li{margin-top:8px}
+    .rules-tip{background:#f0f3eb;border-radius:11px;padding:12px 15px;color:#55705d;font-size:14px;line-height:1.8;margin:0 0 23px}
+    .dialog-start{margin:0 auto;min-width:180px;height:49px;font-size:17px}
+    .toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,10px);border-radius:13px;background:#472d2ef2;color:#fff9eb;padding:12px 21px;font-size:15px;max-width:calc(100vw - 30px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;box-shadow:0 4px 18px #422b2420}
+    .toast.visible{opacity:1;transform:translate(-50%,0)}
+    .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(min-width:1600px) and (min-height:850px){.app{gap:28px;padding-top:30px;padding-bottom:22px}.command-area{right:380px;bottom:130px}.answer-card{width:300px;right:40px;bottom:35px;padding:20px}.figure-container{height:245px;width:260px}.person{height:245px;width:245px}.answer{font-size:36px}.answer.long{font-size:30px}.mascot-wrap{height:175px;bottom:17px;left:38px}.mascot{width:170px;height:165px}.mascot-message{font-size:14px}.hidden-answer{height:292px}.game-board{min-height:450px}}
+    @media(max-height:760px) and (min-width:951px){.app{min-height:620px;padding-top:17px;gap:16px}.brand-icon{width:45px;height:45px}.brand-title{font-size:23px}.intro h1{font-size:24px}.intro p{font-size:14px}main{gap:12px}.game-board{min-height:345px}.board-top{top:21px}.answer-card{width:234px;right:24px;bottom:23px;padding:12px}.figure-container{height:151px;width:190px}.person{height:157px;width:173px}.answer{font-size:26px;min-height:35px}.answer.long{font-size:22px}.hidden-answer{height:186px}.command-area{inset:76px 283px 79px 27px}.command{font-size:clamp(64px,9vw,120px)}.command.long{font-size:clamp(45px,6vw,90px)}.mascot{height:100px;width:117px}.mascot-wrap{height:108px;bottom:11px}.mascot-message{font-size:12px;padding:7px 10px}.mascot-message strong{font-size:13px}.controls{padding-top:6px}.next{height:52px}.previous{height:49px}}
+    @media(max-width:1100px){.app{padding-left:26px;padding-right:26px}.year-badge{display:none}.command-area{right:285px;left:27px}.answer-card{width:236px;right:24px}.command{font-size:clamp(65px,8.6vw,100px)}.command.long{font-size:clamp(42px,5.7vw,68px)}.mascot-wrap{left:14px}.mascot-message{font-size:12px;padding:8px 10px}.mascot-message strong{font-size:13px}}
+    @media(max-width:950px){.app{min-height:720px;gap:20px;padding:20px 22px 14px}.brand-title{font-size:23px}.brand-subtitle{font-size:12px}.header-actions{gap:7px}.header-actions .small-label{display:none}.header-actions .icon-button{padding:0;min-width:39px;height:39px}.intro{align-items:center}.intro h1{font-size:23px}.intro p{font-size:14px}.game-board{min-height:420px}.command-area{right:245px;left:22px;gap:12px;bottom:110px}.command{font-size:clamp(54px,9vw,85px)}.command.long{font-size:clamp(35px,5.8vw,55px)}.command-eyebrow{font-size:12px;letter-spacing:.09em}.command-eyebrow::before,.command-eyebrow::after{width:15px}.command-note{font-size:13px}.answer-card{width:211px;right:21px;bottom:22px;padding:13px 9px 10px}.figure-container{height:174px;width:190px}.person{height:174px;width:185px}.answer{font-size:27px;min-height:36px}.answer.long{font-size:21px}.answer-label{font-size:13px}.answer-footnote{font-size:11px}.hidden-answer{height:212px}.mascot-wrap{bottom:14px;left:15px;height:119px;width:260px}.mascot{width:122px;height:115px}.mascot-message{font-size:11px;transform:translate(-10px,-3px) rotate(-3deg)}.mascot-message strong{font-size:12px}.deck-progress{width:100px;gap:3px}.deck-info-label{font-size:12px}.next{min-width:175px;padding:0 19px;font-size:18px}.next .key-hint{display:none}.previous{padding:0 13px;font-size:14px}.controls{gap:10px}.shortcut-list{gap:9px}.site-footer{font-size:11px}.footer-motto{letter-spacing:.02em}}
+    @media(max-width:700px){.app{height:auto;min-height:100vh;min-height:100dvh;padding:17px 15px 18px;gap:20px}.site-header{gap:10px}.brand{gap:9px}.brand-icon{width:42px;height:42px;border-radius:14px}.brand-icon svg{width:36px;height:36px}.brand-title{font-size:19px}.brand-subtitle{font-size:10px;letter-spacing:.1em;margin-top:2px}.header-actions{gap:6px}.header-actions .icon-button{min-width:34px;height:34px}.header-actions .icon-button svg{width:18px;height:18px}.intro{align-items:flex-start}.intro h1{font-size:21px}.intro p{font-size:13px;max-width:230px}.round-block{gap:6px;align-items:flex-end;flex-direction:column;padding-top:0}.round-label{font-size:11px;padding:4px 8px}.card-count{font-size:12px;line-height:1.2}.card-count strong{font-size:24px}.game-board{height:490px;flex:none;min-height:0;border-radius:23px}.board-inner-border{inset:8px;border-radius:15px}.board-top{top:18px;left:19px;right:18px}.host-label{font-size:12px;gap:5px;padding:7px 10px;letter-spacing:.04em}.host-label svg{width:15px;height:15px}.hint-toggle{font-size:12px;gap:7px}.command-area{inset:85px 20px auto;height:150px;gap:8px;justify-content:flex-start}.command-eyebrow{font-size:12px}.command{font-size:clamp(64px,13vw,83px);line-height:1.3}.command.long{font-size:clamp(39px,8.7vw,55px)}.command-note{font-size:12px}.answer-card{right:19px;bottom:18px;width:183px;border-radius:17px;padding:11px 9px 9px}.answer-label{font-size:12px}.answer{font-size:24px;line-height:1.25;min-height:30px;margin-top:5px}.answer.long{font-size:19px}.figure-container{height:138px;width:166px}.person{height:145px;width:161px}.answer-footnote{font-size:10px;letter-spacing:0}.hidden-answer{height:175px;gap:8px}.hidden-answer .question-mark{font-size:55px;width:73px;height:73px}.hidden-answer strong{font-size:19px}.hidden-answer span{font-size:12px}.mascot-wrap{left:16px;bottom:33px;height:175px;width:calc(100% - 217px);max-width:200px;flex-direction:column;align-items:center;justify-content:flex-end}.mascot{width:140px;max-width:100%;height:128px;order:2}.mascot-message{padding:7px 8px;border-radius:11px 11px 2px 11px;align-self:center;transform:rotate(-4deg);font-size:10px;white-space:nowrap;order:1;margin-bottom:6px}.mascot-message strong{font-size:11px}.corner-flower{top:244px;right:auto;left:22px;width:31px;height:31px;opacity:.35}.confetti-a{top:51%;left:31%;width:6px;height:11px}.confetti-b{top:17%;left:85%;height:9px}.confetti-c{display:none}.controls{grid-template-columns:1fr auto;gap:19px 12px;padding-top:10px}.main-controls{grid-column:1/-1;grid-row:1;justify-content:center;gap:12px}.next{min-width:204px;height:54px;font-size:19px}.previous{height:51px;padding:0 17px;font-size:14px}.deck-info{gap:5px;padding-left:5px}.deck-info-label{font-size:12px}.deck-progress{width:140px}.reset{font-size:13px;padding-right:5px}.site-footer{justify-content:center;padding-top:0}.shortcut-list{display:none}.footer-motto{font-size:11px}.toast{bottom:20px;font-size:14px}.rules-lead{font-size:16px}.rules-list{font-size:14px}.example{gap:16px}}
+    @media(max-width:370px){.app{padding-left:11px;padding-right:11px}.brand-title{font-size:17px}.brand-icon{width:35px;height:35px}.brand-icon svg{width:30px;height:30px}.header-actions{gap:4px}.header-actions .icon-button{min-width:30px;height:30px}.intro h1{font-size:19px}.intro p{font-size:12px}.next{min-width:176px}.previous{padding:0 12px}.answer-card{width:170px;right:15px}.mascot-wrap{width:calc(100% - 201px);left:12px}.mascot-message{font-size:9px;padding:7px 5px}.mascot-message strong{font-size:10px}}
+    @media(max-width:1100px){.music-controls{gap:5px;padding-right:9px}.music-volume{padding-left:6px;gap:3px}.music-volume input{width:53px}}
+    @media(max-width:700px){.site-header{flex-wrap:wrap;gap:13px}.header-actions{width:100%;justify-content:flex-end;gap:8px}.music-controls{margin-right:auto;min-height:36px;padding-left:3px;padding-right:9px;gap:4px}.music-button{min-height:32px;font-size:13px;padding:0 6px;gap:5px}.music-button svg{width:16px;height:16px}.music-volume{padding-left:6px}.music-volume input{width:51px}.music-volume output{font-size:12px;min-width:29px}.header-actions .icon-button{min-width:34px;height:34px}}
+    @media(max-width:370px){.header-actions{gap:6px}.music-controls{padding-right:7px}.music-volume{gap:1px;padding-left:4px}.music-volume input{width:40px}.music-button{font-size:12px;padding:0 5px}.header-actions .icon-button{min-width:30px;height:30px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6" cy="18" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="17" cy="16" rx="3" ry="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z M15 8a6 6 0 0 1 0 8 M18 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z M16 9l5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M3 8h5V3m8 0v5h5M8 21v-5H3m13 5v-5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 1.8-2.5 3.5M12 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><path d="m6 5-2 .5A2 2 0 0 0 2.5 8l3 11a2 2 0 0 0 2.4 1.4L12 19" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="7" y="3" width="13" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.5 7v8M10 11h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 6v12m13-12L9 12l9 6V6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .6 7M4 4v6h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  </defs></svg>
+  <div class="app">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M17 28c-9-11-16 3-7 7l9-1M47 28c9-11 16 3 7 7l-9-1" fill="#f0bf7d"/><path d="M16 25c-4-7 2-13 8-11 0-9 13-11 17-4 8-3 14 5 10 12 7 7 0 15-7 14H22c-8 0-13-5-6-11Z" fill="#fff5dc"/><path d="M19 30c0-14 26-14 26 0v8c0 16-26 17-26 0Z" fill="#5b3b33"/><ellipse cx="26" cy="34" rx="2" ry="2.5" fill="#fff1d8"/><ellipse cx="38" cy="34" rx="2" ry="2.5" fill="#fff1d8"/><path d="M29 41q3 3 6 0" fill="none" stroke="#f6cfa6" stroke-width="2" stroke-linecap="round"/><path d="M19 49q13 7 26 0l-3 9H22Z" fill="#f3cb67"/><path d="M17 25c0-7 7-11 12-7 5-7 15-2 14 4 5-2 9 1 7 7-5 2-7 0-9-3-5 6-10 6-13 0-3 6-8 5-11-1" fill="#fff5dc"/></svg></div>
+        <div><p class="brand-title">羊咩咩・反著來！</p><p class="brand-subtitle">羊年新春・反應挑戰</p></div>
+      </div>
+      <nav class="header-actions" aria-label="遊戲工具">
+        <span class="year-badge">✦ 羊年，好運到 ✦</span>
+        <div class="music-controls" id="musicControls" role="group" aria-label="背景配樂控制">
+          <button class="music-button" id="musicButton" type="button" aria-label="播放背景配樂（M）" title="播放輕鬆木琴配樂（M）" aria-pressed="false"><svg aria-hidden="true"><use id="musicIcon" href="#i-music"/></svg><span id="musicLabel">播放配樂</span></button>
+          <div class="music-volume"><label for="musicVolume" class="sr-only">背景配樂音量</label><input type="range" id="musicVolume" min="0" max="100" step="1" value="22" aria-valuetext="22%" title="背景配樂音量"><output id="musicVolumeText" for="musicVolume" aria-hidden="true">22%</output></div>
+        </div>
+        <button class="icon-button" id="soundButton" type="button" aria-label="開啟換題音效" title="開啟換題音效" aria-pressed="false"><svg aria-hidden="true"><use id="soundIcon" href="#i-mute"/></svg></button>
+        <button class="icon-button" id="rulesButton" type="button" aria-label="遊戲玩法" title="遊戲玩法"><svg aria-hidden="true"><use href="#i-help"/></svg><span class="small-label">玩法</span></button>
+        <button class="icon-button" id="fullscreenButton" type="button" aria-label="進入全螢幕（F）" title="進入全螢幕（F）"><svg aria-hidden="true"><use id="fullscreenIcon" href="#i-full"/></svg></button>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-label="遊戲規則摘要">
+        <div><h1>嘴巴照著念，動作<em>反著做。</em></h1><p>主持人讀出字卡，看看誰的反應最「羊」眉吐氣！</p></div>
+        <div class="round-block"><span class="round-label" id="roundLabel">第 01 輪</span><div class="card-count"><strong id="cardNumber">01</strong> / <span id="totalCards">14</span></div></div>
+      </section>
+      <section class="game-board" aria-label="遊戲字卡">
+        <div class="board-inner-border" aria-hidden="true"></div>
+        <div class="board-top"><span class="host-label"><svg aria-hidden="true"><use href="#i-mic"/></svg>主持人請念</span><button class="hint-toggle" id="hintToggle" type="button" aria-pressed="true" aria-controls="answerContent hiddenAnswer" title="顯示／隱藏動作提示（A）"><span>動作提示</span><span class="switch" aria-hidden="true"></span></button></div>
+        <div class="command-area" id="commandArea"><div class="command-eyebrow">聽清楚，別跟著做！</div><h2 class="command" id="command">舉<mark>左</mark>手</h2><div class="command-note"><span class="tiny-flower" aria-hidden="true">✳</span><span id="categoryLabel">左右互換</span><span aria-hidden="true">·</span><span>以自己的左右為準</span></div></div>
+        <div class="answer-card" id="answerCard">
+          <div class="answer-label"><svg aria-hidden="true"><use href="#i-check"/></svg><span id="answerLabel">玩家要做</span></div>
+          <div id="answerContent">
+            <h3 class="answer" id="answer">舉右手</h3>
+            <div class="figure-container">
+              <svg class="person" id="person" viewBox="0 0 260 280" role="img" aria-labelledby="personTitle"><title id="personTitle">背面示意：舉右手</title>
+                <ellipse cx="130" cy="264" rx="60" ry="9" fill="#d9e1cf"/>
+                <path d="M115 174 108 243M145 174l7 69" class="limb" stroke="#485751" stroke-width="22"/>
+                <path d="M107 247h-13m58 0h14" class="limb" stroke="#373e39" stroke-width="17"/>
+                <g id="poseCore" class="pose-core">
+                  <path id="leftArm" d="M105 112 88 148 81 177" class="limb" stroke="#b9423e" stroke-width="18"/>
+                  <path id="rightArm" d="M155 112 180 79 190 37" class="limb" stroke="#b9423e" stroke-width="18"/>
+                  <circle id="leftHand" cx="81" cy="179" r="11" fill="#dfb28a"/>
+                  <circle id="rightHand" cx="190" cy="35" r="11" fill="#dfb28a"/>
+                  <path d="M110 99Q130 90 150 99Q163 111 158 145l-1 35q-27 9-54 0l-1-35q-5-33 8-46" fill="#c44d43"/>
+                  <path d="M106 164q24 6 49 0v11q-24 7-49 0Z" fill="#efc15d"/>
+                  <path d="M130 111v48" stroke="#d56956" stroke-width="2" stroke-linecap="round"/>
+                  <path d="m130 127 9 9-9 9-9-9Z" fill="none" stroke="#edb35b" stroke-width="2"/>
+                  <g id="poseHead" class="pose-head">
+                    <path d="M120 88v14q10 9 20 0V88" fill="#d7a77e"/>
+                    <ellipse cx="104" cy="68" rx="6" ry="9" fill="#e2b48d"/><ellipse cx="156" cy="68" rx="6" ry="9" fill="#e2b48d"/>
+                    <path d="M105 54c0-30 50-30 50 0v22c0 29-50 29-50 0Z" fill="#47392f"/>
+                    <path d="M111 55q6-13 21-11" fill="none" stroke="#665044" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M102 45q2-25 28-25t28 25Z" fill="#c34b40"/>
+                    <path d="M102 44q28-5 56 0" class="limb" stroke="#efc15d" stroke-width="8"/>
+                    <circle cx="130" cy="19" r="7" fill="#efc15d"/>
+                  </g>
+                </g>
+                <text x="39" y="251">左</text><text x="207" y="251">右</text>
+              </svg>
+            </div>
+          </div>
+          <div class="hidden-answer" id="hiddenAnswer" hidden><div class="question-mark" aria-hidden="true">?</div><strong>先想一想⋯</strong><span>按 A 或開啟動作提示<br>就能看見正確動作</span></div>
+          <div class="answer-footnote" id="answerFootnote">背面示意 · 左右與你相同</div>
+        </div>
+        <div class="mascot-wrap" aria-hidden="true"><div class="mascot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 230" fill="none" role="img" aria-label="繫著紅色圍巾、抱著新年福袋的小羊">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="136" cy="211" rx="75" ry="8" fill="#7B3E29" opacity=".09"/>
+    <path d="m38 40 3.5 10.5L52 54l-10.5 3.5L38 68l-3.5-10.5L24 54l10.5-3.5L38 40Z" fill="#E9B744"/>
+    <path d="m214 56 2.5 7.5L224 66l-7.5 2.5L214 76l-2.5-7.5L204 66l7.5-2.5L214 56Z" fill="#E9B744"/>
+    <path d="m228 149 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z" fill="#E9B744"/>
+    <path d="m64 25 5 7m123-7-4 8M26 121l7-2" stroke="#D96A58" stroke-width="4"/>
+    <circle cx="213" cy="110" r="3" fill="#E9B744"/>
+    <path d="M102 184c-5 8-9 16-8 21 1 6 13 7 20 4 6-2 6-11 7-22" fill="#68443B"/>
+    <path d="M150 186c1 10 3 18 7 21 5 4 17 2 18-3 1-7-6-15-9-22" fill="#68443B"/>
+    <path d="M98 201c5 2 9 2 14 0m48 0c4 1 8 0 11-2" stroke="#3E2B28" stroke-width="2.5"/>
+    <path d="M87 123c-10-6-22 3-20 14-11 0-16 13-8 21-9 8-5 21 7 23-2 12 9 21 20 16 5 13 20 15 28 5 9 11 24 9 29-2 11 9 25 3 26-9 13 4 23-6 20-17 12-5 13-19 4-26 6-11-2-23-15-22-2-12-15-18-25-11-8-10-23-7-28 3-12-8-26-5-38 5Z" fill="#FFFAE9" stroke="#DACBA8" stroke-width="2.5"/>
+    <path d="M79 160c-2 9 3 15 11 16m23 12c7 4 14 2 17-4m23-52c-5-6-12-6-17-2" stroke="#EADFC4" stroke-width="3"/>
+    <path d="M83 124c16 12 41 15 64 7l10-14c-28 3-46 1-63-11l-11 18Z" fill="#C8493C"/>
+    <path d="M141 128c9 10 21 21 37 25l5-18c-14-1-25-8-31-15l-11 8Z" fill="#C8493C"/>
+    <path d="m168 149 4-16m3 18 4-16" stroke="#EBC16D" stroke-width="3"/>
+    <path d="m176 153-1 5m5-4v5m4-5 1 4" stroke="#C8493C" stroke-width="3"/>
+    <path d="M90 119c15 7 32 10 49 6" stroke="#EBC16D" stroke-width="3"/>
+    <g transform="rotate(-9 119 91)">
+      <path d="M79 77C65 64 52 68 53 81c1 12 14 16 25 14l1-18Z" fill="#68443B"/>
+      <path d="M74 80c-7-6-13-6-13-1 0 5 6 8 12 9" fill="#DF9C99"/>
+      <path d="M155 73c10-14 24-15 28-3 4 12-8 21-20 21l-8-18Z" fill="#68443B"/>
+      <path d="M163 78c5-8 11-10 12-5 2 5-3 10-9 11" fill="#DF9C99"/>
+      <path d="M83 51c-5-12-20-10-22 1-2 9 6 17 15 14" fill="#B88E5E" stroke="#8B643F" stroke-width="2.5"/>
+      <path d="M74 48c-6-2-9 5-4 9" stroke="#8B643F" stroke-width="2.5"/>
+      <path d="M148 46c6-12 21-8 21 3 0 9-9 16-17 11" fill="#B88E5E" stroke="#8B643F" stroke-width="2.5"/>
+      <path d="M157 44c6 0 7 6 2 9" stroke="#8B643F" stroke-width="2.5"/>
+      <path d="M77 64c-9-5-19 4-14 13-10 6-8 19 3 23-4 11 5 21 16 19 2 11 15 15 23 8 8 9 22 6 26-4 11 6 23 0 24-10 11 1 19-10 14-20 9-7 7-21-4-25 1-11-11-19-21-14-6-11-21-12-28-2-8-8-22-3-23 6-6-2-11 0-16 6Z" fill="#FFFAE9" stroke="#DACBA8" stroke-width="2.5"/>
+      <path d="M82 81c0-21 67-23 71-2 4 23-12 41-35 42-24 1-40-16-36-40Z" fill="#68443B"/>
+      <path d="M93 75c6-6 11-6 17-3m19-2c5-1 10 1 14 5" stroke="#8A6251" stroke-width="3"/>
+      <ellipse cx="102" cy="88" rx="4.5" ry="6" fill="#FFFAE9"/>
+      <ellipse cx="137" cy="86" rx="4.5" ry="6" fill="#FFFAE9"/>
+      <circle cx="103" cy="89" r="2.5" fill="#382D2B"/>
+      <circle cx="138" cy="87" r="2.5" fill="#382D2B"/>
+      <ellipse cx="92" cy="101" rx="6" ry="3.5" fill="#D98D83" opacity=".8"/>
+      <ellipse cx="147" cy="98" rx="6" ry="3.5" fill="#D98D83" opacity=".8"/>
+      <path d="M114 98c3-3 6-3 9 0l-4 4-5-4Z" fill="#382D2B"/>
+      <path d="m119 102 1 4m-8 1c3 4 7 1 8-1 3 3 6 3 9-1" stroke="#382D2B" stroke-width="2.5"/>
+      <path d="M86 69c-2-9 8-16 16-10 1-12 16-16 23-5 6-8 19-6 22 4" stroke="#EADFC4" stroke-width="3"/>
+    </g>
+    <g transform="rotate(12 179 170)">
+      <path d="m161 135 8 5 9-5 9 6 9-4-4 15c13 12 21 33 12 43-8 9-45 7-52-3-7-11 1-29 12-41l-3-16Z" fill="#D7513F" stroke="#B93D33" stroke-width="2.5"/>
+      <path d="m165 149 26 2" stroke="#F3CF75" stroke-width="4"/>
+      <path d="M173 151c-7 4-8 9-4 11 5 3 9-5 10-9 2 6 8 10 11 5 2-4-3-7-9-7" stroke="#F3CF75" stroke-width="2.5"/>
+      <path d="m178 165 12 13-12 13-12-13 12-13Z" fill="#F3CF75"/>
+      <path d="m178 171 6 7-6 7-6-7 6-7Z" fill="#D7513F"/>
+    </g>
+    <path d="M145 153c8 1 14 5 19 11" stroke="#EADFC4" stroke-width="18"/>
+    <path d="M145 151c8 1 14 5 19 11" stroke="#FFFAE9" stroke-width="15"/>
+    <ellipse cx="165" cy="164" rx="8" ry="6.5" transform="rotate(35 165 164)" fill="#68443B"/>
+    <path d="M82 145c-10 0-19-5-24-12" stroke="#EADFC4" stroke-width="18"/>
+    <path d="M82 143c-10 0-19-5-24-12" stroke="#FFFAE9" stroke-width="15"/>
+    <ellipse cx="56" cy="130" rx="7" ry="9" transform="rotate(-37 56 130)" fill="#68443B"/>
+    <path d="m47 112-4-5m15 2 1-7" stroke="#D96A58" stroke-width="3"/>
+  </g>
+</svg>
+</div><div class="mascot-message"><strong>咩～反著來就對了！</strong><br>把好運一起舉起來</div></div>
+        <svg class="corner-flower" viewBox="0 0 60 60" aria-hidden="true"><g fill="#efcf82"><ellipse cx="30" cy="17" rx="7" ry="13"/><ellipse cx="30" cy="17" rx="7" ry="13" transform="rotate(72 30 30)"/><ellipse cx="30" cy="17" rx="7" ry="13" transform="rotate(144 30 30)"/><ellipse cx="30" cy="17" rx="7" ry="13" transform="rotate(216 30 30)"/><ellipse cx="30" cy="17" rx="7" ry="13" transform="rotate(288 30 30)"/></g><circle cx="30" cy="30" r="5" fill="#c77655"/></svg>
+        <i class="confetti confetti-a" aria-hidden="true"></i><i class="confetti confetti-b" aria-hidden="true"></i><i class="confetti confetti-c" aria-hidden="true"></i><i class="board-dot" aria-hidden="true"></i>
+      </section>
+      <section class="controls" aria-label="出題控制">
+        <div class="deck-info"><div class="deck-info-label" id="deckInfo">隨機出題 · 本輪不重複</div><div class="deck-progress" id="deckProgress" aria-hidden="true"></div></div>
+        <div class="main-controls"><button type="button" id="previousButton" class="previous" disabled title="上一張（左方向鍵）"><svg aria-hidden="true"><use href="#i-prev"/></svg>上一張</button><button type="button" id="nextButton" class="next" title="下一張（空白鍵／右方向鍵）"><svg aria-hidden="true"><use href="#i-cards"/></svg><span id="nextLabel">下一張</span><span class="key-hint" aria-hidden="true">SPACE</span></button></div>
+        <button type="button" class="reset" id="resetButton" title="清除本次出題紀錄，從第 1 輪重新開始"><svg aria-hidden="true"><use href="#i-reset"/></svg>重新洗牌</button>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="shortcut-list" aria-label="鍵盤快捷鍵"><span><kbd>Space</kbd>下一張</span><span><kbd>←</kbd>上一張</span><span><kbd>A</kbd>動作提示</span><span><kbd>M</kbd>背景配樂</span><span><kbd>F</kbd>全螢幕</span></div><span class="footer-motto">新春動一動，好運喜羊羊 ✦</span></footer>
+  </div>
+  <dialog id="rulesDialog" aria-labelledby="rulesTitle">
+    <div class="dialog-heading"><h2 id="rulesTitle">羊咩咩，怎麼玩？</h2><button type="button" class="icon-button dialog-close" id="closeRules" aria-label="關閉玩法"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="rules-lead">主持人<strong>照著中央字卡念</strong>，玩家要做出<strong>相反的動作</strong>。想慢一拍，身體就可能跟錯囉！</p>
+    <div class="example"><div><small>主持人念</small><strong>舉左手</strong></div><span class="versus" aria-hidden="true">／</span><div class="example-answer"><small>玩家做</small><strong>舉右手</strong></div></div>
+    <ul class="rules-list"><li><strong>左右互換：</strong>左手換右手，向左換向右；其他動作維持一樣。</li><li><strong>高低相反：</strong>「雙手舉高」就把雙手放下；「雙手放下」就舉高。</li><li><strong>主持人掌握節奏：</strong>按「下一張」才換題。每輪 14 張不重複，抽完即可進入新一輪。</li><li><strong>提示自由切換：</strong>右下角小人示範正確動作；熟悉之後，可關閉提示增加挑戰。</li></ul>
+    <p class="rules-tip">小人是<strong>背面示意</strong>，畫面左邊就是你的左邊。動作以自己的左右為準。</p>
+    <p class="rules-tip"><strong>輕鬆的背景配樂：</strong>按上方「播放配樂」或 M，讓柔和木琴旋律陪你玩。可拖曳旁邊的音量滑桿調整大小；換題時音樂會持續播放。</p>
+    <button type="button" class="next dialog-start" id="startButton">知道了，來玩！</button>
+  </dialog>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+  'use strict';
+  // 主持人讀 command；玩家依 answer 與 pose 做相反動作。
+// pose 一律採背面視角：畫面左側是玩家左側，畫面右側是玩家右側。
+window.GAME_CARDS = [
+  {
+    id: "raise-left",
+    command: "舉左手",
+    answer: "舉右手",
+    category: "左右互換",
+    pose: "right-up",
+    emphasis: "左"
+  },
+  {
+    id: "raise-right",
+    command: "舉右手",
+    answer: "舉左手",
+    category: "左右互換",
+    pose: "left-up",
+    emphasis: "右"
+  },
+  {
+    id: "waist-left",
+    command: "左手叉腰",
+    answer: "右手叉腰",
+    category: "左右互換",
+    pose: "right-waist",
+    emphasis: "左"
+  },
+  {
+    id: "waist-right",
+    command: "右手叉腰",
+    answer: "左手叉腰",
+    category: "左右互換",
+    pose: "left-waist",
+    emphasis: "右"
+  },
+  {
+    id: "touch-head-left",
+    command: "左手摸頭",
+    answer: "右手摸頭",
+    category: "左右互換",
+    pose: "right-head",
+    emphasis: "左"
+  },
+  {
+    id: "touch-head-right",
+    command: "右手摸頭",
+    answer: "左手摸頭",
+    category: "左右互換",
+    pose: "left-head",
+    emphasis: "右"
+  },
+  {
+    id: "tilt-head-left",
+    command: "頭向左歪",
+    answer: "頭向右歪",
+    category: "左右互換",
+    pose: "head-right",
+    emphasis: "左"
+  },
+  {
+    id: "tilt-head-right",
+    command: "頭向右歪",
+    answer: "頭向左歪",
+    category: "左右互換",
+    pose: "head-left",
+    emphasis: "右"
+  },
+  {
+    id: "lean-left",
+    command: "身體向左傾",
+    answer: "身體向右傾",
+    category: "左右互換",
+    pose: "lean-right",
+    emphasis: "左"
+  },
+  {
+    id: "lean-right",
+    command: "身體向右傾",
+    answer: "身體向左傾",
+    category: "左右互換",
+    pose: "lean-left",
+    emphasis: "右"
+  },
+  {
+    id: "both-hands-up",
+    command: "雙手舉高",
+    answer: "雙手放下",
+    category: "高低相反",
+    pose: "down",
+    emphasis: "舉高"
+  },
+  {
+    id: "both-hands-down",
+    command: "雙手放下",
+    answer: "雙手舉高",
+    category: "高低相反",
+    pose: "both-up",
+    emphasis: "放下"
+  },
+  {
+    id: "extend-left",
+    command: "左手向旁伸",
+    answer: "右手向旁伸",
+    category: "左右互換",
+    pose: "right-out",
+    emphasis: "左"
+  },
+  {
+    id: "extend-right",
+    command: "右手向旁伸",
+    answer: "左手向旁伸",
+    category: "左右互換",
+    pose: "left-out",
+    emphasis: "右"
+  }
+];
+
+  // Original 16-bar, 96 BPM tune. No audio files, network requests or autoplay.
+class GentleBackgroundMusic {
+  constructor({onStateChange = () => {}, onError = () => {}} = {}) {
+    this.onStateChange = onStateChange; this.onError = onError;
+    this._ctx = null; this._session = null; this._timer = null;
+    this._wanted = false; this._generation = 0; this._pending = null;
+    this._volume = .22; this._step = 0; this._nextTime = 0;
+    this._beat = 60 / 96; this._disposed = false;
+    this._melody = [
+      [72,0,76,0,79,76,0,74], [72,0,69,0,72,76,0,0],
+      [69,0,72,74,0,72,0,69], [67,0,74,0,76,74,0,0],
+      [76,0,79,0,81,79,76,0], [72,0,76,0,79,76,72,0],
+      [74,0,77,0,76,74,0,72], [71,0,74,0,67,0,0,0],
+      [72,0,76,79,0,76,74,0], [72,0,69,0,76,72,0,0],
+      [69,0,72,0,74,72,69,0], [67,0,74,0,79,76,74,0],
+      [76,0,79,0,81,79,0,76], [72,0,76,0,79,76,72,0],
+      [74,0,77,0,76,74,0,72], [71,0,74,0,67,0,0,0]
+    ];
+    this._chords = [
+      [48,60,64,67],[45,60,64,69],[41,60,65,69],[43,59,62,67],
+      [48,60,64,67],[45,60,64,69],[50,62,65,69],[43,59,62,67]
+    ];
+  }
+  // Includes a pending user-requested start, so another click can cancel it.
+  get playing() { return this._wanted; }
+  async play() {
+    if (this._disposed) return false;
+    if (this._wanted) return this._pending || true;
+    const generation = ++this._generation;
+    this._wanted = true; this.onStateChange(true);
+    this._pending = (async () => {
+      try {
+        if (!this._ctx || this._ctx.state === 'closed') {
+          const Audio = window.AudioContext || window.webkitAudioContext;
+          if (!Audio) throw new Error('此瀏覽器不支援背景配樂');
+          this._ctx = new Audio();
+          this._ctx.onstatechange = () => {
+            if (this._wanted && this._session && this._ctx.state !== 'running') this.pause();
+          };
+        }
+        const ctx = this._ctx;
+        if (ctx.state !== 'running') await ctx.resume();
+        if (!this._wanted || generation !== this._generation || this._disposed) return false;
+        if (ctx.state !== 'running') throw new Error('請再按一次播放配樂');
+        const gain = ctx.createGain(), filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass'; filter.frequency.value = 3100; filter.Q.value = .45;
+        filter.connect(gain); gain.connect(ctx.destination);
+        gain.gain.setValueAtTime(0, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(this._volume, ctx.currentTime + .22);
+        this._session = {gain, filter, voices: new Set()};
+        this._nextTime = ctx.currentTime + .05;
+        this._schedule();
+        this._timer = setInterval(() => this._schedule(), 30);
+        return true;
+      } catch (error) {
+        if (generation === this._generation) { this.pause(); this.onError(error); }
+        return false;
+      } finally {
+        if (generation === this._generation) this._pending = null;
+      }
+    })();
+    return this._pending;
+  }
+  _schedule() {
+    if (!this._wanted || !this._session || this._ctx.state !== 'running') return;
+    const now = this._ctx.currentTime, interval = this._beat / 2;
+    // A delayed background timer must skip missed notes instead of playing a burst.
+    if (this._nextTime < now - .08) {
+      const missed = Math.floor((now - this._nextTime) / interval) + 1;
+      this._step = (this._step + missed) % 128; this._nextTime += missed * interval;
+    }
+    while (this._nextTime < now + .15) {
+      const bar = Math.floor(this._step / 8), slot = this._step % 8;
+      const phrase = this._melody[bar], chord = this._chords[bar % 8], time = this._nextTime;
+      if (phrase[slot]) this._note(phrase[slot], time, this._beat * (phrase[slot + 1] ? .47 : .85), .22, 'mallet');
+      if (slot === 0) this._note(chord[0], time, this._beat * 1.65, .13, 'bass');
+      if (slot === 2 || slot === 6) chord.slice(1).forEach((note, i) => {
+        this._note(note, time + i * .025, this._beat * 1.15, slot === 2 ? .041 : .032, 'chord');
+      });
+      this._step = (this._step + 1) % 128; this._nextTime += interval;
+    }
+  }
+  _note(midi, time, duration, level, kind) {
+    const ctx = this._ctx, session = this._session, envelope = ctx.createGain();
+    const frequency = 440 * 2 ** ((midi - 69) / 12);
+    const partials = kind === 'mallet' ? [[1, 1], [2, .12]] : [[1, 1]];
+    const voice = {nodes: [], envelope, remaining: partials.length};
+    envelope.gain.setValueAtTime(0, time);
+    envelope.gain.linearRampToValueAtTime(level, time + (kind === 'bass' ? .018 : .008));
+    envelope.gain.exponentialRampToValueAtTime(.0001, time + duration);
+    envelope.connect(session.filter); session.voices.add(voice);
+    partials.forEach(([ratio, weight]) => {
+      const osc = ctx.createOscillator(), partialGain = ctx.createGain();
+      osc.type = kind === 'chord' ? 'triangle' : 'sine';
+      osc.frequency.value = frequency * ratio; partialGain.gain.value = weight;
+      osc.connect(partialGain); partialGain.connect(envelope);
+      voice.nodes.push({osc, gain: partialGain});
+      osc.onended = () => {
+        osc.disconnect(); partialGain.disconnect();
+        if (--voice.remaining === 0) { envelope.disconnect(); session.voices.delete(voice); }
+      };
+      osc.start(time); osc.stop(time + duration + .035);
+    });
+  }
+  setVolume(value) {
+    if (!Number.isFinite(Number(value))) return;
+    this._volume = Math.max(0, Math.min(1, Number(value)));
+    if (this._session) {
+      const param = this._session.gain.gain, now = this._ctx.currentTime;
+      if (param.cancelAndHoldAtTime) param.cancelAndHoldAtTime(now);
+      else { const valueNow = param.value; param.cancelScheduledValues(now); param.setValueAtTime(valueNow, now); }
+      param.linearRampToValueAtTime(this._volume, now + .07);
+    }
+  }
+  pause() {
+    const wasWanted = this._wanted;
+    this._wanted = false; ++this._generation; this._pending = null;
+    clearInterval(this._timer); this._timer = null;
+    const session = this._session; this._session = null;
+    if (session) {
+      const now = this._ctx.currentTime, param = session.gain.gain;
+      if (param.cancelAndHoldAtTime) param.cancelAndHoldAtTime(now);
+      else { const valueNow = param.value; param.cancelScheduledValues(now); param.setValueAtTime(valueNow, now); }
+      param.linearRampToValueAtTime(0, now + .09);
+      for (const voice of session.voices) for (const {osc} of voice.nodes) {
+        try { osc.stop(now + .1); } catch (_) {}
+      }
+      // Also clean nodes if an interrupted AudioContext cannot advance onended.
+      setTimeout(() => {
+        for (const voice of session.voices) {
+          for (const {osc, gain} of voice.nodes) { osc.onended = null; osc.disconnect(); gain.disconnect(); }
+          voice.envelope.disconnect();
+        }
+        session.voices.clear(); session.filter.disconnect(); session.gain.disconnect();
+      }, 180);
+    }
+    if (wasWanted) this.onStateChange(false);
+  }
+  dispose() {
+    this.pause(); this._disposed = true;
+    if (this._ctx && this._ctx.state !== 'closed') {
+      this._ctx.onstatechange = null; this._ctx.close().catch(() => {});
+    }
+  }
+}
+
+  (() => {
+    const $ = id => document.getElementById(id);
+    const cards = window.GAME_CARDS;
+    const els = Object.fromEntries(['command','commandArea','answer','person','personTitle','categoryLabel','roundLabel','cardNumber','totalCards','previousButton','nextButton','nextLabel','hintToggle','answerContent','hiddenAnswer','answerLabel','answerFootnote','deckProgress','deckInfo','soundButton','soundIcon','fullscreenButton','fullscreenIcon','rulesDialog','toast','announcer'].map(id => [id,$(id)]));
+    const state = {history:[],index:-1,deck:[],cursor:0,round:1,hint:true,sound:false};
+    let audioContext;
+    let toastTimeout;
+    let cardAnimation;
+    let musicRequested=false;
+    const music=new GentleBackgroundMusic({
+      onStateChange(playing){musicRequested=playing;updateMusic(playing);},
+      onError(){musicRequested=false;updateMusic(false);showToast('配樂暫時無法播放，請再按一次播放配樂');}
+    });
+    function updateMusic(playing){
+      $('musicControls').classList.toggle('is-playing',playing);
+      $('musicButton').setAttribute('aria-pressed',String(playing));
+      $('musicButton').setAttribute('aria-label',playing?'暫停背景配樂（M）':'播放背景配樂（M）');
+      $('musicButton').title=playing?'暫停背景配樂（M）':'播放輕鬆木琴配樂（M）';
+      $('musicIcon').setAttribute('href',playing?'#i-pause':'#i-music');
+      $('musicLabel').textContent=playing?'暫停配樂':'播放配樂';
+    }
+    function toggleMusic(){
+      if(musicRequested||music.playing){musicRequested=false;music.pause();updateMusic(false);}
+      else{musicRequested=true;music.play();}
+    }
+    const downLeft = {path:'M105 112 88 148 81 177',hand:[81,179]};
+    const downRight = {path:'M155 112 172 148 179 177',hand:[179,179]};
+    const arms = {
+      'left-up':{side:'left',path:'M105 112 80 79 70 37',hand:[70,35]},
+      'right-up':{side:'right',path:'M155 112 180 79 190 37',hand:[190,35]},
+      'left-waist':{side:'left',path:'M105 112 70 137 107 155',hand:[109,155]},
+      'right-waist':{side:'right',path:'M155 112 190 137 153 155',hand:[151,155]},
+      'left-head':{side:'left',path:'M105 112 72 83 112 33',hand:[114,31]},
+      'right-head':{side:'right',path:'M155 112 188 83 148 33',hand:[146,31]},
+      'left-out':{side:'left',path:'M105 112 65 111 26 111',hand:[23,111]},
+      'right-out':{side:'right',path:'M155 112 195 111 234 111',hand:[237,111]}
+    };
+    function shuffled(list){
+      const result=list.slice();
+      for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
+      return result;
+    }
+    function prepareDeck(firstDemo=false,avoidId=null){
+      state.deck=firstDemo?[cards[0],...shuffled(cards.slice(1))]:shuffled(cards);
+      if(avoidId && state.deck[0].id===avoidId){[state.deck[0],state.deck[1]]=[state.deck[1],state.deck[0]];}
+      state.cursor=0;
+    }
+    function showToast(message){
+      clearTimeout(toastTimeout);els.toast.textContent=message;els.toast.classList.add('visible');
+      toastTimeout=setTimeout(()=>els.toast.classList.remove('visible'),2400);
+    }
+    function setArm(side,pose){
+      $(side+'Arm').setAttribute('d',pose.path);
+      $(side+'Hand').setAttribute('cx',String(pose.hand[0]));
+      $(side+'Hand').setAttribute('cy',String(pose.hand[1]));
+    }
+    function renderPose(card){
+      let left=downLeft,right=downRight;
+      if(arms[card.pose]){const pose=arms[card.pose];if(pose.side==='left')left=pose;else right=pose;}
+      if(card.pose==='both-up'){left=arms['left-up'];right=arms['right-up'];}
+      setArm('left',left);setArm('right',right);
+      $('poseCore').setAttribute('transform',card.pose==='lean-left'?'rotate(-16 130 180)':card.pose==='lean-right'?'rotate(16 130 180)':'rotate(0 130 180)');
+      $('poseHead').setAttribute('transform',card.pose==='head-left'?'rotate(-23 130 96)':card.pose==='head-right'?'rotate(23 130 96)':'rotate(0 130 96)');
+      // 手摸頭的手掌必須位於帽子前層，才能清楚看見接觸位置。
+      $('poseCore').append($('leftHand'),$('rightHand'));
+      els.person.dataset.pose=card.pose;
+      els.personTitle.textContent='背面示意：'+card.answer;
+    }
+    function renderCommand(card){
+      const pos=card.command.indexOf(card.emphasis);
+      const mark=document.createElement('mark');mark.textContent=card.emphasis;
+      els.command.replaceChildren(document.createTextNode(card.command.slice(0,pos)),mark,document.createTextNode(card.command.slice(pos+card.emphasis.length)));
+      els.command.classList.toggle('long',card.command.length>4);
+    }
+    function updateHint(announce=false){
+      els.hintToggle.setAttribute('aria-pressed',String(state.hint));
+      els.hintToggle.setAttribute('aria-label',state.hint?'隱藏動作提示（A）':'顯示動作提示（A）');
+      els.answerContent.hidden=!state.hint;els.hiddenAnswer.hidden=state.hint;
+      els.answerFootnote.hidden=!state.hint;
+      els.answerLabel.textContent=state.hint?'玩家要做':'小挑戰 · 提示已隱藏';
+      if(announce){els.announcer.textContent=state.hint?'正確動作：'+state.history[state.index].card.answer:'動作提示已隱藏';}
+    }
+    function render(animate=true){
+      const item=state.history[state.index];const card=item.card;
+      renderCommand(card);els.answer.textContent=card.answer;els.answer.classList.toggle('long',card.answer.length>5);
+      renderPose(card);els.categoryLabel.textContent=card.category;
+      els.roundLabel.textContent='第 '+String(item.round).padStart(2,'0')+' 輪';
+      els.cardNumber.textContent=String(item.position).padStart(2,'0');els.totalCards.textContent=String(cards.length);
+      els.previousButton.disabled=state.index<=0;
+      const lastInRound=item.position===cards.length;
+      els.nextLabel.textContent=lastInRound?'開始下一輪':'下一張';
+      els.nextButton.title=lastInRound?'開始下一輪（空白鍵／右方向鍵）':'下一張（空白鍵／右方向鍵）';
+      els.deckInfo.textContent=lastInRound?'本輪完成 · 再來一輪吧！':'隨機出題 · 本輪不重複';
+      Array.from(els.deckProgress.children).forEach((tick,i)=>tick.classList.toggle('seen',i<item.position));
+      updateHint();
+      els.announcer.textContent='第 '+item.round+' 輪，第 '+item.position+' 張。主持人請念：'+card.command+(state.hint?'。玩家要做：'+card.answer:'');
+      if(animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        if(cardAnimation)cardAnimation.cancel();
+        if(els.commandArea.animate){cardAnimation=els.commandArea.animate([{opacity:.35,transform:'translateY(10px) scale(.97)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});}
+      }
+    }
+    function playChime(round=false){
+      if(!state.sound)return;
+      try{
+        const Audio=window.AudioContext||window.webkitAudioContext;
+        if(!Audio)throw new Error('unsupported');
+        audioContext ||= new Audio();
+        const play=()=>{
+          const now=audioContext.currentTime;
+          const notes=round?[523.25,659.25,783.99]:[659.25,880];
+          notes.forEach((freq,i)=>{const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(0,now+i*.09);gain.gain.linearRampToValueAtTime(.065,now+i*.09+.015);gain.gain.exponentialRampToValueAtTime(.001,now+i*.09+.2);osc.connect(gain);gain.connect(audioContext.destination);osc.start(now+i*.09);osc.stop(now+i*.09+.22);osc.onended=()=>{osc.disconnect();gain.disconnect();};});
+        };
+        if(audioContext.state==='suspended'){audioContext.resume().then(play).catch(()=>disableSound());}else play();
+      }catch(_){disableSound();}
+    }
+    function updateSound(){
+      els.soundButton.setAttribute('aria-pressed',String(state.sound));
+      els.soundButton.setAttribute('aria-label',state.sound?'關閉換題音效':'開啟換題音效');
+      els.soundButton.title=state.sound?'關閉換題音效':'開啟換題音效';
+      els.soundIcon.setAttribute('href',state.sound?'#i-sound':'#i-mute');
+    }
+    function disableSound(){state.sound=false;updateSound();showToast('此瀏覽器目前無法播放音效');}
+    function next(animate=true){
+      let newRound=false;
+      if(state.index<state.history.length-1){state.index++;}
+      else{
+        if(state.cursor>=state.deck.length){const last=state.history.at(-1).card.id;state.round++;prepareDeck(false,last);newRound=true;}
+        const card=state.deck[state.cursor++];
+        state.history.push({card,round:state.round,position:state.cursor});state.index=state.history.length-1;
+      }
+      render(animate);if(animate)playChime(newRound);
+      if(newRound)showToast('第 '+state.round+' 輪，喜羊羊再出發！');
+    }
+    function previous(){if(state.index<=0)return;state.index--;render();playChime();}
+    function toggleHint(){state.hint=!state.hint;updateHint(true);}
+    async function toggleFullscreen(){
+      try{
+        if(document.fullscreenElement){await document.exitFullscreen();}
+        else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();}
+        else{showToast('此裝置不支援網頁全螢幕；電腦可使用瀏覽器的 F11');}
+      }catch(_){showToast('未能進入全螢幕，電腦可使用瀏覽器的 F11');}
+    }
+    els.nextButton.addEventListener('click',()=>next());els.previousButton.addEventListener('click',previous);
+    els.hintToggle.addEventListener('click',toggleHint);
+    els.soundButton.addEventListener('click',()=>{state.sound=!state.sound;updateSound();if(state.sound)playChime();});
+    $('musicButton').addEventListener('click',toggleMusic);
+    $('musicVolume').addEventListener('input',()=>{
+      const value=Number($('musicVolume').value);
+      music.setVolume(value/100);$('musicVolumeText').textContent=value+'%';$('musicVolume').setAttribute('aria-valuetext',value+'%');
+    });
+    const pauseMusic=()=>{musicRequested=false;music.pause();updateMusic(false);};
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseMusic();});
+    window.addEventListener('pagehide',pauseMusic);
+    els.fullscreenButton.addEventListener('click',toggleFullscreen);
+    document.addEventListener('fullscreenchange',()=>{const active=!!document.fullscreenElement;els.fullscreenIcon.setAttribute('href',active?'#i-exit':'#i-full');els.fullscreenButton.title=active?'離開全螢幕（F）':'進入全螢幕（F）';els.fullscreenButton.setAttribute('aria-label',els.fullscreenButton.title);});
+    $('resetButton').addEventListener('click',()=>{const lastId=state.history[state.index].card.id;state.history=[];state.index=-1;state.round=1;prepareDeck(false,lastId);next();showToast('已重新洗牌，從第 1 輪開始！');});
+    $('rulesButton').addEventListener('click',()=>els.rulesDialog.showModal());
+    $('closeRules').addEventListener('click',()=>els.rulesDialog.close());
+    $('startButton').addEventListener('click',()=>els.rulesDialog.close());
+    els.rulesDialog.addEventListener('click',event=>{if(event.target===els.rulesDialog){const r=els.rulesDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)els.rulesDialog.close();}});
+    document.addEventListener('keydown',event=>{
+      if(event.altKey||event.ctrlKey||event.metaKey||event.isComposing||els.rulesDialog.open)return;
+      const target=event.target;
+      if(target instanceof Element && (target.closest('input,textarea,select,[contenteditable=""],[contenteditable="true"]')))return;
+      const key=event.key.toLowerCase();
+      // 遊戲畫面中空白鍵一律換題；Enter 保留原生按鈕操作。
+      if(event.repeat){if([' ','arrowright','arrowleft','a','m','f'].includes(key))event.preventDefault();return;}
+      if(key===' '||key==='arrowright'){event.preventDefault();next();}
+      else if(key==='arrowleft'){event.preventDefault();previous();}
+      else if(key==='a'){event.preventDefault();toggleHint();}
+      else if(key==='m'){event.preventDefault();toggleMusic();}
+      else if(key==='f'){event.preventDefault();toggleFullscreen();}
+    });
+    for(let i=0;i<cards.length;i++){els.deckProgress.append(document.createElement('span'));}
+    prepareDeck(true);next(false);updateSound();
+  })();
+  </script>
+</body>
+</html>
