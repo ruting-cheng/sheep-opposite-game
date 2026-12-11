@@ -189,7 +189,7 @@
     <main>
       <section class="intro" aria-label="遊戲規則摘要">
         <div><h1>嘴巴照著念，動作<em>反著做。</em></h1><p>主持人讀出字卡，看看誰的反應最「羊」眉吐氣！</p></div>
-        <div class="round-block"><span class="round-label" id="roundLabel">第 01 輪</span><div class="card-count"><strong id="cardNumber">01</strong> / <span id="totalCards">14</span></div></div>
+        <div class="round-block"><span class="round-label" id="roundLabel">第 01 輪</span><div class="card-count"><strong id="cardNumber">01</strong> / <span id="totalCards">20</span></div></div>
       </section>
       <section class="game-board" aria-label="遊戲字卡">
         <div class="board-inner-border" aria-hidden="true"></div>
@@ -202,8 +202,8 @@
             <div class="figure-container">
               <svg class="person" id="person" viewBox="0 0 260 280" role="img" aria-labelledby="personTitle"><title id="personTitle">背面示意：舉右手</title>
                 <ellipse cx="130" cy="264" rx="60" ry="9" fill="#d9e1cf"/>
-                <path d="M115 174 108 243M145 174l7 69" class="limb" stroke="#485751" stroke-width="22"/>
-                <path d="M107 247h-13m58 0h14" class="limb" stroke="#373e39" stroke-width="17"/>
+                <path id="legs" d="M115 174 108 243M145 174l7 69" class="limb" stroke="#485751" stroke-width="22"/>
+                <path id="feet" d="M107 247h-13m58 0h14" class="limb" stroke="#373e39" stroke-width="17"/>
                 <g id="poseCore" class="pose-core">
                   <path id="leftArm" d="M105 112 88 148 81 177" class="limb" stroke="#b9423e" stroke-width="18"/>
                   <path id="rightArm" d="M155 112 180 79 190 37" class="limb" stroke="#b9423e" stroke-width="18"/>
@@ -302,7 +302,7 @@
     <div class="dialog-heading"><h2 id="rulesTitle">羊咩咩，怎麼玩？</h2><button type="button" class="icon-button dialog-close" id="closeRules" aria-label="關閉玩法"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <p class="rules-lead">主持人<strong>照著中央字卡念</strong>，玩家要做出<strong>相反的動作</strong>。想慢一拍，身體就可能跟錯囉！</p>
     <div class="example"><div><small>主持人念</small><strong>舉左手</strong></div><span class="versus" aria-hidden="true">／</span><div class="example-answer"><small>玩家做</small><strong>舉右手</strong></div></div>
-    <ul class="rules-list"><li><strong>左右互換：</strong>左手換右手，向左換向右；其他動作維持一樣。</li><li><strong>高低相反：</strong>「雙手舉高」就把雙手放下；「雙手放下」就舉高。</li><li><strong>主持人掌握節奏：</strong>按「下一張」才換題。每輪 14 張不重複，抽完即可進入新一輪。</li><li><strong>提示自由切換：</strong>右下角小人示範正確動作；熟悉之後，可關閉提示增加挑戰。</li></ul>
+    <ul class="rules-list"><li><strong>左右互換：</strong>左手換右手，向左換向右；其他動作維持一樣。</li><li><strong>高低相反：</strong>「雙手舉高」就把雙手放下；「雙手放下」就舉高。</li><li><strong>主持人掌握節奏：</strong>按「下一張」才換題。每輪 20 張不重複，抽完即可進入新一輪。</li><li><strong>提示自由切換：</strong>右下角小人示範正確動作；熟悉之後，可關閉提示增加挑戰。</li></ul>
     <p class="rules-tip">小人是<strong>背面示意</strong>，畫面左邊就是你的左邊。動作以自己的左右為準。</p>
     <p class="rules-tip"><strong>輕鬆的背景配樂：</strong>按上方「播放配樂」或 M，讓柔和木琴旋律陪你玩。可拖曳旁邊的音量滑桿調整大小；換題時音樂會持續播放。</p>
     <button type="button" class="next dialog-start" id="startButton">知道了，來玩！</button>
@@ -426,6 +426,55 @@ window.GAME_CARDS = [
     pose: "left-out",
     emphasis: "右"
   }
+  ,{
+    id: "touch-ear-left",
+    command: "左手摸耳朵",
+    answer: "右手摸耳朵",
+    category: "左右互換",
+    pose: "right-ear",
+    emphasis: "左"
+  },
+  {
+    id: "touch-ear-right",
+    command: "右手摸耳朵",
+    answer: "左手摸耳朵",
+    category: "左右互換",
+    pose: "left-ear",
+    emphasis: "右"
+  },
+  {
+    id: "touch-shoulder-left",
+    command: "左手摸肩膀",
+    answer: "右手摸肩膀",
+    category: "左右互換",
+    pose: "right-shoulder",
+    emphasis: "左"
+  },
+  {
+    id: "touch-shoulder-right",
+    command: "右手摸肩膀",
+    answer: "左手摸肩膀",
+    category: "左右互換",
+    pose: "left-shoulder",
+    emphasis: "右"
+  },
+  {
+    id: "stand-up",
+    command: "起立",
+    answer: "蹲下",
+    category: "高低相反",
+    pose: "squat",
+    emphasis: "起立"
+  },
+  {
+    id: "squat-down",
+    command: "蹲下",
+    answer: "起立",
+    category: "高低相反",
+    pose: "stand",
+    emphasis: "蹲下"
+  }
+
 ];
 
   // Original 16-bar, 96 BPM tune. No audio files, network requests or autoplay.
@@ -609,7 +658,13 @@ class GentleBackgroundMusic {
       'left-head':{side:'left',path:'M105 112 72 83 112 33',hand:[114,31]},
       'right-head':{side:'right',path:'M155 112 188 83 148 33',hand:[146,31]},
       'left-out':{side:'left',path:'M105 112 65 111 26 111',hand:[23,111]},
-      'right-out':{side:'right',path:'M155 112 195 111 234 111',hand:[237,111]}
+      'right-out':{side:'right',path:'M155 112 195 111 234 111',hand:[237,111]},
+      'left-ear':{side:'left',path:'M105 112 76 95 99 67',hand:[99,67]},
+      'right-ear':{side:'right',path:'M155 112 184 95 161 67',hand:[161,67]},
+      'left-shoulder':{side:'left',path:'M105 112 77 133 117 105',hand:[117,105]},
+      'right-shoulder':{side:'right',path:'M155 112 183 133 143 105',hand:[143,105]},
+      'left-diagonal':{side:'left',path:'M105 112 72 84 35 60',hand:[32,58]},
+      'right-diagonal':{side:'right',path:'M155 112 188 84 225 60',hand:[228,58]}
     };
     function shuffled(list){
       const result=list.slice();
@@ -635,7 +690,9 @@ class GentleBackgroundMusic {
       if(arms[card.pose]){const pose=arms[card.pose];if(pose.side==='left')left=pose;else right=pose;}
       if(card.pose==='both-up'){left=arms['left-up'];right=arms['right-up'];}
       setArm('left',left);setArm('right',right);
-      $('poseCore').setAttribute('transform',card.pose==='lean-left'?'rotate(-16 130 180)':card.pose==='lean-right'?'rotate(16 130 180)':'rotate(0 130 180)');
+      $('poseCore').setAttribute('transform',card.pose==='squat'?'translate(0 42)':card.pose==='lean-left'?'rotate(-16 130 180)':card.pose==='lean-right'?'rotate(16 130 180)':'rotate(0 130 180)');
+      $('legs').setAttribute('d',card.pose==='squat'?'M115 212 92 228 112 244M145 212 168 228 148 244':'M115 174 108 243M145 174l7 69');
+      $('feet').setAttribute('d',card.pose==='squat'?'M112 247H92M148 247h20':'M107 247h-13m58 0h14');
       $('poseHead').setAttribute('transform',card.pose==='head-left'?'rotate(-23 130 96)':card.pose==='head-right'?'rotate(23 130 96)':'rotate(0 130 96)');
       // 手摸頭的手掌必須位於帽子前層，才能清楚看見接觸位置。
       $('poseCore').append($('leftHand'),$('rightHand'));
